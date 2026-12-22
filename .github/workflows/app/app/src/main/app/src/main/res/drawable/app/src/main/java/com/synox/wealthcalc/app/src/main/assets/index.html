@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SYNOX Wealth Calculator</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #111827;
+    --card-2: #172033;
+    --border: #1f2a40;
+    --text: #f3f4f6;
+    --muted: #94a3b8;
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.16);
+    --amber: #f59e0b;
+    --blue: #38bdf8;
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 14px 14px 36px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #04130d;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .title-wrap p {
+    margin: 1px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .reset-btn {
+    background: var(--card-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .reset-btn:active {
+    background: #23304a;
+    color: var(--text);
+  }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+  }
+
+  .status-safe {
+    background: var(--green-soft);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  .status-danger {
+    background: var(--red-soft);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .stat-card.highlight {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), var(--card));
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .c-green { color: var(--green); }
+  .c-amber { color: var(--amber); }
+  .c-blue { color: var(--blue); }
+  .c-red { color: var(--red); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .legend {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 210px;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+  }
+
+  .inspect-bar {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: var(--card-2);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .inspect-bar strong {
+    color: var(--text);
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--green);
+    margin: 14px 0 8px;
+  }
+
+  .section-tag:first-child {
+    margin-top: 2px;
+  }
+
+  .control {
+    margin-bottom: 14px;
+  }
+
+  .control:last-child {
+    margin-bottom: 2px;
+  }
+
+  .control-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .control-label {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+
+  .val-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .step-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .step-btn:active {
+    background: var(--green);
+    color: #04130d;
+  }
+
+  .val-badge {
+    min-width: 72px;
+    text-align: center;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: #22304a;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid #090d16;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .tab-btn.active {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+
+  .table-wrap {
+    max-height: 360px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    background: var(--card-2);
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 8px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(31, 42, 64, 0.55);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .phase-chip {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .p-sip { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .p-hold { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+  .p-swp { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+  .p-zero { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+
+  .hidden { display: none; }
+
+  .foot-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <div class="logo">SX</div>
+      <div class="title-wrap">
+        <h1>SYNOX Wealth Calculator</h1>
+        <p>SIP • Hold • Chunk Withdrawal • Step-Up SWP</p>
+      </div>
+    </div>
+    <button class="reset-btn" id="resetBtn">Reset</button>
+  </div>
+
+  <div id="statusPill" class="status-pill status-safe">
+    <span id="statusText">Plan Healthy</span>
+    <span id="statusExtra">0x</span>
+  </div>
+
+  <div class="summary-grid">
+    <div class="stat-card highlight">
+      <div class="stat-label">Final Corpus</div>
+      <div class="stat-val c-green" id="sumFinal">₹0 Cr</div>
+      <div class="stat-sub" id="sumFinalSub">Year 40 end</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Withdrawn</div>
+      <div class="stat-val c-amber" id="sumWithdrawn">₹0 Cr</div>
+      <div class="stat-sub" id="sumWithdrawnSub">Chunk + SWP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Invested</div>
+      <div class="stat-val c-blue" id="sumInvested">₹0 Cr</div>
+      <div class="stat-sub" id="sumInvestedSub">SIP Capital</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Value Created</div>
+      <div class="stat-val" id="sumTotalValue">₹0 Cr</div>
+      <div class="stat-sub" id="sumGainSub">Corpus + Withdrawn</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Wealth Trajectory (₹ Crores)</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#10b981"></i>Corpus</span>
+        <span><i class="dot" style="background:#f59e0b"></i>Withdrawn</span>
+        <span><i class="dot" style="background:#38bdf8"></i>Invested</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="wealthChart"></canvas>
+    </div>
+    <div class="inspect-bar" id="inspectBar">
+      <span>Tap chart to inspect any year</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabSliders">Sliders</button>
+    <button class="tab-btn" id="tabTable">Year-by-Year Table</button>
+  </div>
+
+  <div id="panelSliders" class="card">
+    <div class="section-tag">1. SIP & Return Setup</div>
+    <div id="groupSip"></div>
+
+    <div class="section-tag">2. One-Time Chunk Withdrawal</div>
+    <div id="groupChunk"></div>
+
+    <div class="section-tag">3. Step-Up SWP (Monthly Income)</div>
+    <div id="groupSwp"></div>
+  </div>
+
+  <div id="panelTable" class="card hidden">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Yr</th>
+            <th>Phase</th>
+            <th class="right">Action/Yr</th>
+            <th class="right">Corpus</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot-note">All units in Indian System (₹ Lakhs & ₹ Crores) • 100% Offline</div>
+
+<script>
+const DEFAULTS = {
+  monthly: 1.0,       // Lakhs
+  sipYears: 10,
+  rate: 15.0,         // %
+  years: 40,
+  withdrawYear: 4,
+  withdrawAmt: 40,    // Lakhs
+  swpStartYear: 20,
+  swp: 3.0,           // Lakhs/month
+  swpStepUp: 6.0      // %
+};
+
+const CONFIG = [
+  { group: "groupSip", key: "monthly", label: "Monthly SIP", min: 0.1, max: 5, step: 0.05, fmt: v => `₹${v.toFixed(2)} L` },
+  { group: "groupSip", key: "sipYears", label: "SIP Duration", min: 1, max: 15, step: 1, fmt: v => `${v} Yrs` },
+  { group: "groupSip", key: "rate", label: "Annual Return", min: 6, max: 25, step: 0.5, fmt: v => `${v.toFixed(1)}%` },
+  { group: "groupSip", key: "years", label: "Total Time Horizon", min: 1, max: 40, step: 1, fmt: v => `${v} Yrs` },
+
+  { group: "groupChunk", key: "withdrawYear", label: "Chunk Withdrawal Year", min: 1, max: 30, step: 1, fmt: v => `Year ${v}` },
+  { group: "groupChunk", key: "withdrawAmt", label: "Chunk Amount", min: 0, max: 500, step: 5, fmt: v => v >= 100 ? `₹${(v/100).toFixed(2)} Cr` : `₹${v} L` },
+
+  { group: "groupSwp", key: "swpStartYear", label: "SWP Starts After", min: 1, max: 35, step: 1, fmt: v => `Year ${v}` },
+  { group: "groupSwp", key: "swp", label: "Starting Monthly SWP", min: 0, max: 15, step: 0.25, fmt: v => `₹${v.toFixed(2)} L` },
+  { group: "groupSwp", key: "swpStepUp", label: "Annual SWP Step-Up", min: 0, max: 15, step: 0.5, fmt: v => `${v.toFixed(1)}%` }
+];
+
+let state = loadState();
+let lastSim = null;
+let selectedIdx = null;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem("synox_wealth_state_v1");
+    if (saved) return { ...DEFAULTS, ...JSON.parse(saved) };
+  } catch (e) {}
+  return { ...DEFAULTS };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("synox_wealth_state_v1", JSON.stringify(state));
+  } catch (e) {}
+}
+
+function fmtIndian(lakhs) {
+  const abs = Math.abs(lakhs);
+  const sign = lakhs < 0 ? "-" : "";
+  if (abs >= 100) {
+    const cr = abs / 100;
+    if (cr >= 100) return `${sign}₹${cr.toFixed(1)} Cr`;
+    return `${sign}₹${cr.toFixed(2)} Cr`;
+  }
+  return `${sign}₹${abs.toFixed(2)} L`;
+}
+
+function simulate(s) {
+  const r = (s.rate / 100) / 12;
+  let corpus = 0;       // in Lakhs
+  let totalInv = 0;     // in Lakhs
+  let totalWith = 0;    // in Lakhs
+  let depletedYear = null;
+
+  const points = [{
+    year: 0,
+    corpus: 0,
+    invested: 0,
+    withdrawn: 0,
+    phase: "Start",
+    yearlyAction: 0,
+    monthlySwp: 0
+  }];
+
+  for (let y = 1; y <= s.years; y++) {
+    let yrInv = 0;
+    let yrWith = 0;
+    let isSwpYear = (y > s.swpStartYear && s.swp > 0);
+    let swpIndex = y - s.swpStartYear - 1;
+    let currentSwp = isSwpYear ? s.swp * Math.pow(1 + s.swpStepUp / 100, swpIndex) : 0;
+
+    for (let m = 1; m <= 12; m++) {
+      if (y <= s.sipYears) {
+        corpus += s.monthly;
+        totalInv += s.monthly;
+        yrInv += s.monthly;
+      }
+
+      if (isSwpYear) {
+        const take = Math.min(corpus, currentSwp);
+        corpus -= take;
+        totalWith += take;
+        yrWith += take;
+        if (corpus <= 0.0001 && depletedYear === null) {
+          corpus = 0;
+          depletedYear = y;
+        }
+      }
+
+      corpus += corpus * r;
+    }
+
+    // One-time chunk withdrawal at end of withdrawYear
+    if (y === s.withdrawYear && s.withdrawAmt > 0) {
+      const takeChunk = Math.min(corpus, s.withdrawAmt);
+      corpus -= takeChunk;
+      totalWith += takeChunk;
+      yrWith += takeChunk;
+      if (corpus <= 0.0001 && depletedYear === null) {
+        corpus = 0;
+        depletedYear = y;
+      }
+    }
+
+    let phase = "Hold";
+    if (corpus <= 0.0001 && (isSwpYear || y === s.withdrawYear)) phase = "Depleted";
+    else if (y <= s.sipYears && isSwpYear) phase = "SIP+SWP";
+    else if (y <= s.sipYears) phase = "SIP";
+    else if (isSwpYear) phase = "SWP";
+
+    if (y === s.withdrawYear && s.withdrawAmt > 0 && phase !== "Depleted") {
+      phase += " + Chunk";
+    }
+
+    points.push({
+      year: y,
+      corpus: Math.max(0, corpus),
+      invested: totalInv,
+      withdrawn: totalWith,
+      phase,
+      yearlyAction: yrWith > 0 ? -yrWith : yrInv,
+      monthlySwp: currentSwp
+    });
+  }
+
+  return { points, totalInv, totalWith, finalCorpus: Math.max(0, corpus), depletedYear };
+}
+
+function buildControls() {
+  ["groupSip", "groupChunk", "groupSwp"].forEach(id => {
+    document.getElementById(id).innerHTML = "";
+  });
+
+  CONFIG.forEach(cfg => {
+    const wrap = document.createElement("div");
+    wrap.className = "control";
+    wrap.innerHTML = `
+      <div class="control-top">
+        <span class="control-label">${cfg.label}</span>
+        <div class="val-group">
+          <button class="step-btn" data-key="${cfg.key}" data-dir="-1">−</button>
+          <span class="val-badge" id="val_${cfg.key}">${cfg.fmt(state[cfg.key])}</span>
+          <button class="step-btn" data-key="${cfg.key}" data-dir="1">+</button>
+        </div>
+      </div>
+      <input type="range" id="rng_${cfg.key}" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${state[cfg.key]}" />
+    `;
+    document.getElementById(cfg.group).appendChild(wrap);
+
+    const rng = wrap.querySelector("input");
+    rng.addEventListener("input", () => {
+      state[cfg.key] = parseFloat(rng.value);
+      updateAll();
+    });
+  });
+
+  document.querySelectorAll(".step-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.key;
+      const dir = parseInt(btn.dataset.dir, 10);
+      const cfg = CONFIG.find(c => c.key === key);
+      let next = Math.round((state[key] + dir * cfg.step) * 1000) / 1000;
+      next = Math.max(cfg.min, Math.min(cfg.max, next));
+      state[key] = next;
+      document.getElementById("rng_" + key).value = next;
+      updateAll();
+    });
+  });
+}
+
+function drawChart(sim) {
+  const canvas = document.getElementById("wealthChart");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width;
+  const H = rect.height;
+  const padL = 46, padR = 12, padT = 12, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const pts = sim.points;
+  const maxValLakhs = Math.max(
+    10,
+    ...pts.map(p => Math.max(p.corpus, p.withdrawn, p.invested))
+  );
+  const maxCr = maxValLakhs / 100;
+
+  // Grid & Y labels
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+  ctx.lineWidth = 1;
+  ctx.font = "10px -apple-system, sans-serif";
+  ctx.fillStyle = "#94a3b8";
+  ctx.textAlign = "right";
+
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const y = padT + (plotH * i) / steps;
+    const valCr = maxCr * (1 - i / steps);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(W - padR, y);
+    ctx.stroke();
+
+    let lbl = valCr >= 1 ? `${valCr.toFixed(valCr >= 10 ? 0 : 1)}Cr` : `${(valCr * 100).toFixed(0)}L`;
+    ctx.fillText(lbl, padL - 6, y + 3);
+  }
+
+  const getX = i => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : 0);
+  const getY = valLakhs => padT + plotH - (valLakhs / maxValLakhs) * plotH;
+
+  // X axis labels
+  ctx.textAlign = "center";
+  const xTicks = Math.min(5, pts.length - 1);
+  for (let i = 0; i <= xTicks; i++) {
+    const idx = Math.round((i / Math.max(1, xTicks)) * (pts.length - 1));
+    const x = getX(idx);
+    ctx.fillText(`Y${pts[idx].year}`, x, H - 7);
+  }
+
+  // Area fill for corpus
+  const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+  grad.addColorStop(0, "rgba(16, 185, 129, 0.35)");
+  grad.addColorStop(1, "rgba(16, 185, 129, 0.01)");
+
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const x = getX(i), y = getY(p.corpus);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(getX(pts.length - 1), padT + plotH);
+  ctx.lineTo(getX(0), padT + plotH);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  function strokeLine(accessor, color, width, dash = []) {
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    pts.forEach((p, i) => {
+      const x = getX(i), y = getY(accessor(p));
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  strokeLine(p => p.invested, "#38bdf8", 1.8, [4, 3]);
+  strokeLine(p => p.withdrawn, "#f59e0b", 2);
+  strokeLine(p => p.corpus, "#10b981", 2.6);
+
+  // Selected vertical guide
+  if (selectedIdx !== null && pts[selectedIdx]) {
+    const sx = getX(selectedIdx);
+    const sp = pts[selectedIdx];
+    ctx.beginPath();
+    ctx.moveTo(sx, padT);
+    ctx.lineTo(sx, padT + plotH);
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(sx, getY(sp.corpus), 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#10b981";
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+}
+
+function updateInspect(idx) {
+  const bar = document.getElementById("inspectBar");
+  if (!lastSim || idx === null || !lastSim.points[idx]) {
+    const last = lastSim.points[lastSim.points.length - 1];
+    bar.innerHTML = `<span><strong>Year ${last.year}</strong></span><span>Corpus: <strong class="c-green">${fmtIndian(last.corpus)}</strong></span><span>Withdrawn: <strong class="c-amber">${fmtIndian(last.withdrawn)}</strong></span>`;
+    return;
+  }
+  const p = lastSim.points[idx];
+  bar.innerHTML = `<span><strong>Year ${p.year}</strong> (${p.phase})</span><span>Corpus: <strong class="c-green">${fmtIndian(p.corpus)}</strong></span><span>Withdrawn: <strong class="c-amber">${fmtIndian(p.withdrawn)}</strong></span>`;
+}
+
+function updateTable(sim) {
+  const tbody = document.getElementById("tableBody");
+  let html = "";
+  for (let i = 1; i < sim.points.length; i++) {
+    const p = sim.points[i];
+    let cls = "p-hold";
+    if (p.phase.includes("Depleted")) cls = "p-zero";
+    else if (p.phase.includes("SWP")) cls = "p-swp";
+    else if (p.phase.includes("SIP")) cls = "p-sip";
+
+    const actStr = p.yearlyAction > 0
+      ? `+${fmtIndian(p.yearlyAction)}`
+      : (p.yearlyAction < 0 ? `${fmtIndian(p.yearlyAction)}` : "₹0");
+    const actCls = p.yearlyAction > 0 ? "c-blue" : (p.yearlyAction < 0 ? "c-amber" : "");
+
+    html += `<tr>
+      <td><strong>Y${p.year}</strong></td>
+      <td><span class="phase-chip ${cls}">${p.phase}</span></td>
+      <td class="right ${actCls}">${actStr}</td>
+      <td class="right"><strong>${fmtIndian(p.corpus)}</strong></td>
+    </tr>`;
+  }
+  tbody.innerHTML = html;
+}
+
+function updateAll() {
+  CONFIG.forEach(cfg => {
+    const el = document.getElementById("val_" + cfg.key);
+    if (el) el.textContent = cfg.fmt(state[cfg.key]);
+  });
+
+  saveState();
+  lastSim = simulate(state);
+
+  const totalVal = lastSim.finalCorpus + lastSim.totalWith;
+  const multiple = lastSim.totalInv > 0 ? (totalVal / lastSim.totalInv) : 0;
+
+  document.getElementById("sumFinal").textContent = fmtIndian(lastSim.finalCorpus);
+  document.getElementById("sumFinalSub").textContent = `At Year ${state.years} end`;
+
+  document.getElementById("sumWithdrawn").textContent = fmtIndian(lastSim.totalWith);
+  document.getElementById("sumInvested").textContent = fmtIndian(lastSim.totalInv);
+  document.getElementById("sumTotalValue").textContent = fmtIndian(totalVal);
+  document.getElementById("sumGainSub").textContent = `Net Profit: ${fmtIndian(totalVal - lastSim.totalInv)}`;
+
+  const pill = document.getElementById("statusPill");
+  const stText = document.getElementById("statusText");
+  const stExtra = document.getElementById("statusExtra");
+
+  if (lastSim.depletedYear !== null) {
+    pill.className = "status-pill status-danger";
+    stText.textContent = `Corpus Year ${lastSim.depletedYear} mein zero ho gaya`;
+    stExtra.textContent = `${multiple.toFixed(1)}x ROI`;
+  } else {
+    pill.className = "status-pill status-safe";
+    stText.textContent = `Plan Safe • ${state.years} Yrs Surviving`;
+    stExtra.textContent = `${multiple.toFixed(1)}x ROI`;
+  }
+
+  if (selectedIdx !== null && selectedIdx >= lastSim.points.length) {
+    selectedIdx = lastSim.points.length - 1;
+  }
+
+  drawChart(lastSim);
+  updateInspect(selectedIdx);
+  updateTable(lastSim);
+}
+
+// Chart touch/click interaction
+const chartEl = document.getElementById("wealthChart");
+function handleChartPointer(clientX) {
+  if (!lastSim) return;
+  const rect = chartEl.getBoundingClientRect();
+  const rel = Math.max(0, Math.min(1, (clientX - rect.left - 46) / (rect.width - 58)));
+  selectedIdx = Math.round(rel * (lastSim.points.length - 1));
+  drawChart(lastSim);
+  updateInspect(selectedIdx);
+}
+chartEl.addEventListener("click", e => handleChartPointer(e.clientX));
+chartEl.addEventListener("touchstart", e => {
+  if (e.touches[0]) handleChartPointer(e.touches[0].clientX);
+}, { passive: true });
+chartEl.addEventListener("touchmove", e => {
+  if (e.touches[0]) handleChartPointer(e.touches[0].clientX);
+}, { passive: true });
+
+// Tabs
+document.getElementById("tabSliders").addEventListener("click", () => {
+  document.getElementById("tabSliders").classList.add("active");
+  document.getElementById("tabTable").classList.remove("active");
+  document.getElementById("panelSliders").classList.remove("hidden");
+  document.getElementById("panelTable").classList.add("hidden");
+});
+document.getElementById("tabTable").addEventListener("click", () => {
+  document.getElementById("tabTable").classList.add("active");
+  document.getElementById("tabSliders").classList.remove("active");
+  document.getElementById("panelTable").classList.remove("hidden");
+  document.getElementById("panelSliders").classList.add("hidden");
+});
+
+// Reset
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state = { ...DEFAULTS };
+  selectedIdx = null;
+  buildControls();
+  updateAll();
+});
+
+window.addEventListener("resize", () => {
+  if (lastSim) drawChart(lastSim);
+});
+
+buildControls();
+updateAll();
+</script>
+</body>
+</html>
