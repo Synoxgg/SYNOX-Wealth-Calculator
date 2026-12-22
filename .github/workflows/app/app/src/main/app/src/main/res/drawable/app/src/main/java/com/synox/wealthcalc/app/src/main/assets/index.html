@@ -15,7 +15,9 @@
     --green: #10b981;
     --green-soft: rgba(16, 185, 129, 0.16);
     --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
     --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.15);
     --red: #ef4444;
     --red-soft: rgba(239, 68, 68, 0.16);
   }
@@ -27,7 +29,7 @@
 
   body {
     margin: 0;
-    padding: 14px 14px 36px;
+    padding: 14px 14px 40px;
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -200,7 +202,7 @@
   .chart-wrap {
     position: relative;
     width: 100%;
-    height: 210px;
+    height: 215px;
   }
 
   canvas {
@@ -227,21 +229,119 @@
     color: var(--text);
   }
 
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 8px;
+  }
+
+  .section-head:first-child {
+    margin-top: 2px;
+  }
+
   .section-tag {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     color: var(--green);
-    margin: 14px 0 8px;
   }
 
-  .section-tag:first-child {
-    margin-top: 2px;
+  .add-btn {
+    background: var(--green-soft);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .add-btn:active {
+    background: var(--green);
+    color: #04130d;
+  }
+
+  .add-btn.amber {
+    background: var(--amber-soft);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+
+  .add-btn.amber:active {
+    background: var(--amber);
+    color: #1c1203;
+  }
+
+  .sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+
+  .sub-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+
+  .sub-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .sub-card-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .sub-card-title.amber {
+    color: var(--amber);
+  }
+
+  .del-btn {
+    background: var(--red-soft);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .del-btn:active {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .warn-note {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #fcd34d;
+    background: var(--amber-soft);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .empty-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(23, 32, 51, 0.55);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
   }
 
   .control {
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
 
   .control:last-child {
@@ -272,7 +372,7 @@
     height: 24px;
     border-radius: 7px;
     border: 1px solid var(--border);
-    background: var(--card-2);
+    background: var(--card);
     color: var(--text);
     font-size: 15px;
     font-weight: 700;
@@ -289,13 +389,13 @@
   }
 
   .val-badge {
-    min-width: 72px;
+    min-width: 76px;
     text-align: center;
-    background: var(--card-2);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 3px 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--text);
   }
@@ -345,7 +445,7 @@
   }
 
   .table-wrap {
-    max-height: 360px;
+    max-height: 380px;
     overflow-y: auto;
     border-radius: 12px;
     border: 1px solid var(--border);
@@ -354,7 +454,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   th {
@@ -363,13 +463,13 @@
     background: var(--card-2);
     color: var(--muted);
     text-align: left;
-    padding: 8px 8px;
+    padding: 8px 7px;
     font-weight: 700;
     border-bottom: 1px solid var(--border);
   }
 
   td {
-    padding: 7px 8px;
+    padding: 7px 7px;
     border-bottom: 1px solid rgba(31, 42, 64, 0.55);
   }
 
@@ -385,14 +485,14 @@
     display: inline-block;
     padding: 2px 6px;
     border-radius: 6px;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
   }
 
-  .p-sip { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .p-sip { background: var(--blue-soft); color: #7dd3fc; }
   .p-hold { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
-  .p-swp { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-  .p-zero { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+  .p-swp { background: var(--amber-soft); color: #fcd34d; }
+  .p-zero { background: var(--red-soft); color: #fca5a5; }
 
   .hidden { display: none; }
 
@@ -411,7 +511,7 @@
       <div class="logo">SX</div>
       <div class="title-wrap">
         <h1>SYNOX Wealth Calculator</h1>
-        <p>SIP • Hold • Chunk Withdrawal • Step-Up SWP</p>
+        <p>Dynamic SIP • Multi-Chunk • Step-Up SWP</p>
       </div>
     </div>
     <button class="reset-btn" id="resetBtn">Reset</button>
@@ -431,7 +531,7 @@
     <div class="stat-card">
       <div class="stat-label">Total Withdrawn</div>
       <div class="stat-val c-amber" id="sumWithdrawn">₹0 Cr</div>
-      <div class="stat-sub" id="sumWithdrawnSub">Chunk + SWP</div>
+      <div class="stat-sub" id="sumWithdrawnSub">Chunks + SWP</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Total Invested</div>
@@ -468,13 +568,22 @@
   </div>
 
   <div id="panelSliders" class="card">
-    <div class="section-tag">1. SIP & Return Setup</div>
+    <div class="section-head">
+      <span class="section-tag">1. SIP & Return Setup</span>
+      <button class="add-btn" id="addSipChangeBtn">+ Add SIP Change</button>
+    </div>
     <div id="groupSip"></div>
+    <div id="sipChangesList" class="sub-list"></div>
 
-    <div class="section-tag">2. One-Time Chunk Withdrawal</div>
-    <div id="groupChunk"></div>
+    <div class="section-head">
+      <span class="section-tag">2. Chunk Withdrawals</span>
+      <button class="add-btn amber" id="addChunkBtn">+ Add Chunk</button>
+    </div>
+    <div id="chunksList" class="sub-list"></div>
 
-    <div class="section-tag">3. Step-Up SWP (Monthly Income)</div>
+    <div class="section-head">
+      <span class="section-tag">3. Step-Up SWP (Monthly Income)</span>
+    </div>
     <div id="groupSwp"></div>
   </div>
 
@@ -485,7 +594,7 @@
           <tr>
             <th>Yr</th>
             <th>Phase</th>
-            <th class="right">Action/Yr</th>
+            <th class="right">In / Out (Yr)</th>
             <th class="right">Corpus</th>
           </tr>
         </thead>
@@ -494,50 +603,64 @@
     </div>
   </div>
 
-  <div class="foot-note">All units in Indian System (₹ Lakhs & ₹ Crores) • 100% Offline</div>
+  <div class="foot-note">Indian System (₹ Lakhs & ₹ Crores) • 100% Offline</div>
 
 <script>
+const STORAGE_KEY = "synox_wealth_state_v2";
+
 const DEFAULTS = {
-  monthly: 1.0,       // Lakhs
+  monthly: 1.0,
   sipYears: 10,
-  rate: 15.0,         // %
+  rate: 15.0,
   years: 40,
-  withdrawYear: 4,
-  withdrawAmt: 40,    // Lakhs
+  sipChanges: [],
+  chunks: [
+    { id: 1, year: 4, amount: 40 }
+  ],
   swpStartYear: 20,
-  swp: 3.0,           // Lakhs/month
-  swpStepUp: 6.0      // %
+  swp: 3.0,
+  swpStepUp: 6.0
 };
 
-const CONFIG = [
-  { group: "groupSip", key: "monthly", label: "Monthly SIP", min: 0.1, max: 5, step: 0.05, fmt: v => `₹${v.toFixed(2)} L` },
-  { group: "groupSip", key: "sipYears", label: "SIP Duration", min: 1, max: 15, step: 1, fmt: v => `${v} Yrs` },
+const BASE_CONFIG = [
+  { group: "groupSip", key: "monthly", label: "Starting Monthly SIP", min: 0.05, max: 10, step: 0.05, fmt: v => `₹${v.toFixed(2)} L` },
+  { group: "groupSip", key: "sipYears", label: "SIP Duration", min: 1, max: 40, step: 1, fmt: v => `${v} Yrs` },
   { group: "groupSip", key: "rate", label: "Annual Return", min: 6, max: 25, step: 0.5, fmt: v => `${v.toFixed(1)}%` },
-  { group: "groupSip", key: "years", label: "Total Time Horizon", min: 1, max: 40, step: 1, fmt: v => `${v} Yrs` },
+  { group: "groupSip", key: "years", label: "Total Time Horizon", min: 1, max: 50, step: 1, fmt: v => `${v} Yrs` },
 
-  { group: "groupChunk", key: "withdrawYear", label: "Chunk Withdrawal Year", min: 1, max: 30, step: 1, fmt: v => `Year ${v}` },
-  { group: "groupChunk", key: "withdrawAmt", label: "Chunk Amount", min: 0, max: 500, step: 5, fmt: v => v >= 100 ? `₹${(v/100).toFixed(2)} Cr` : `₹${v} L` },
-
-  { group: "groupSwp", key: "swpStartYear", label: "SWP Starts After", min: 1, max: 35, step: 1, fmt: v => `Year ${v}` },
-  { group: "groupSwp", key: "swp", label: "Starting Monthly SWP", min: 0, max: 15, step: 0.25, fmt: v => `₹${v.toFixed(2)} L` },
+  { group: "groupSwp", key: "swpStartYear", label: "SWP Starts After", min: 1, max: 45, step: 1, fmt: v => `Year ${v}` },
+  { group: "groupSwp", key: "swp", label: "Starting Monthly SWP", min: 0, max: 25, step: 0.25, fmt: v => `₹${v.toFixed(2)} L` },
   { group: "groupSwp", key: "swpStepUp", label: "Annual SWP Step-Up", min: 0, max: 15, step: 0.5, fmt: v => `${v.toFixed(1)}%` }
 ];
 
-let state = loadState();
-let lastSim = null;
-let selectedIdx = null;
+function cloneDefaults() {
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
 
 function loadState() {
   try {
-    const saved = localStorage.getItem("synox_wealth_state_v1");
-    if (saved) return { ...DEFAULTS, ...JSON.parse(saved) };
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return {
+        ...cloneDefaults(),
+        ...parsed,
+        sipChanges: Array.isArray(parsed.sipChanges) ? parsed.sipChanges : [],
+        chunks: Array.isArray(parsed.chunks) ? parsed.chunks : cloneDefaults().chunks
+      };
+    }
   } catch (e) {}
-  return { ...DEFAULTS };
+  return cloneDefaults();
 }
+
+let state = loadState();
+let nextId = 100;
+let lastSim = null;
+let selectedIdx = null;
 
 function saveState() {
   try {
-    localStorage.setItem("synox_wealth_state_v1", JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
 }
 
@@ -552,11 +675,30 @@ function fmtIndian(lakhs) {
   return `${sign}₹${abs.toFixed(2)} L`;
 }
 
+function fmtCompact(lakhs) {
+  const abs = Math.abs(lakhs);
+  if (abs >= 100) return `₹${(abs / 100).toFixed(abs >= 1000 ? 1 : 2)}Cr`;
+  return `₹${abs.toFixed(abs >= 10 ? 0 : 1)}L`;
+}
+
+function getMonthlySipForYear(y, s) {
+  if (y > s.sipYears) return 0;
+  let amt = s.monthly;
+  const sorted = [...s.sipChanges].sort((a, b) => a.fromYear - b.fromYear);
+  for (let i = 0; i < sorted.length; i++) {
+    if (sorted[i].fromYear <= y) {
+      amt = sorted[i].amount;
+    }
+  }
+  return Math.max(0, amt);
+}
+
 function simulate(s) {
   const r = (s.rate / 100) / 12;
-  let corpus = 0;       // in Lakhs
-  let totalInv = 0;     // in Lakhs
-  let totalWith = 0;    // in Lakhs
+  let corpus = 0;
+  let totalInv = 0;
+  let totalWith = 0;
+  let totalChunkWith = 0;
   let depletedYear = null;
 
   const points = [{
@@ -565,22 +707,28 @@ function simulate(s) {
     invested: 0,
     withdrawn: 0,
     phase: "Start",
-    yearlyAction: 0,
+    yrInv: 0,
+    yrWith: 0,
+    chunkAmt: 0,
+    monthlySip: 0,
     monthlySwp: 0
   }];
 
   for (let y = 1; y <= s.years; y++) {
     let yrInv = 0;
     let yrWith = 0;
-    let isSwpYear = (y > s.swpStartYear && s.swp > 0);
-    let swpIndex = y - s.swpStartYear - 1;
-    let currentSwp = isSwpYear ? s.swp * Math.pow(1 + s.swpStepUp / 100, swpIndex) : 0;
+    let chunkAmt = 0;
+
+    const curSip = getMonthlySipForYear(y, s);
+    const isSwpYear = (y > s.swpStartYear && s.swp > 0);
+    const swpIndex = y - s.swpStartYear - 1;
+    const currentSwp = isSwpYear ? s.swp * Math.pow(1 + s.swpStepUp / 100, swpIndex) : 0;
 
     for (let m = 1; m <= 12; m++) {
-      if (y <= s.sipYears) {
-        corpus += s.monthly;
-        totalInv += s.monthly;
-        yrInv += s.monthly;
+      if (curSip > 0) {
+        corpus += curSip;
+        totalInv += curSip;
+        yrInv += curSip;
       }
 
       if (isSwpYear) {
@@ -597,12 +745,20 @@ function simulate(s) {
       corpus += corpus * r;
     }
 
-    // One-time chunk withdrawal at end of withdrawYear
-    if (y === s.withdrawYear && s.withdrawAmt > 0) {
-      const takeChunk = Math.min(corpus, s.withdrawAmt);
+    // Multiple chunk withdrawals at end of year y
+    let requestedChunk = 0;
+    for (let k = 0; k < s.chunks.length; k++) {
+      if (s.chunks[k].year === y && s.chunks[k].amount > 0) {
+        requestedChunk += s.chunks[k].amount;
+      }
+    }
+    if (requestedChunk > 0) {
+      const takeChunk = Math.min(corpus, requestedChunk);
       corpus -= takeChunk;
       totalWith += takeChunk;
+      totalChunkWith += takeChunk;
       yrWith += takeChunk;
+      chunkAmt = takeChunk;
       if (corpus <= 0.0001 && depletedYear === null) {
         corpus = 0;
         depletedYear = y;
@@ -610,12 +766,12 @@ function simulate(s) {
     }
 
     let phase = "Hold";
-    if (corpus <= 0.0001 && (isSwpYear || y === s.withdrawYear)) phase = "Depleted";
-    else if (y <= s.sipYears && isSwpYear) phase = "SIP+SWP";
-    else if (y <= s.sipYears) phase = "SIP";
+    if (corpus <= 0.0001 && (isSwpYear || requestedChunk > 0)) phase = "Depleted";
+    else if (curSip > 0 && isSwpYear) phase = "SIP+SWP";
+    else if (curSip > 0) phase = "SIP";
     else if (isSwpYear) phase = "SWP";
 
-    if (y === s.withdrawYear && s.withdrawAmt > 0 && phase !== "Depleted") {
+    if (requestedChunk > 0 && phase !== "Depleted") {
       phase += " + Chunk";
     }
 
@@ -625,29 +781,32 @@ function simulate(s) {
       invested: totalInv,
       withdrawn: totalWith,
       phase,
-      yearlyAction: yrWith > 0 ? -yrWith : yrInv,
+      yrInv,
+      yrWith,
+      chunkAmt,
+      monthlySip: curSip,
       monthlySwp: currentSwp
     });
   }
 
-  return { points, totalInv, totalWith, finalCorpus: Math.max(0, corpus), depletedYear };
+  return { points, totalInv, totalWith, totalChunkWith, finalCorpus: Math.max(0, corpus), depletedYear };
 }
 
-function buildControls() {
-  ["groupSip", "groupChunk", "groupSwp"].forEach(id => {
+function buildBaseControls() {
+  ["groupSip", "groupSwp"].forEach(id => {
     document.getElementById(id).innerHTML = "";
   });
 
-  CONFIG.forEach(cfg => {
+  BASE_CONFIG.forEach(cfg => {
     const wrap = document.createElement("div");
     wrap.className = "control";
     wrap.innerHTML = `
       <div class="control-top">
         <span class="control-label">${cfg.label}</span>
         <div class="val-group">
-          <button class="step-btn" data-key="${cfg.key}" data-dir="-1">−</button>
+          <button class="step-btn" data-base="${cfg.key}" data-dir="-1">−</button>
           <span class="val-badge" id="val_${cfg.key}">${cfg.fmt(state[cfg.key])}</span>
-          <button class="step-btn" data-key="${cfg.key}" data-dir="1">+</button>
+          <button class="step-btn" data-base="${cfg.key}" data-dir="1">+</button>
         </div>
       </div>
       <input type="range" id="rng_${cfg.key}" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${state[cfg.key]}" />
@@ -659,17 +818,173 @@ function buildControls() {
       state[cfg.key] = parseFloat(rng.value);
       updateAll();
     });
-  });
 
-  document.querySelectorAll(".step-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.key;
-      const dir = parseInt(btn.dataset.dir, 10);
-      const cfg = CONFIG.find(c => c.key === key);
-      let next = Math.round((state[key] + dir * cfg.step) * 1000) / 1000;
-      next = Math.max(cfg.min, Math.min(cfg.max, next));
-      state[key] = next;
-      document.getElementById("rng_" + key).value = next;
+    wrap.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dir = parseInt(btn.dataset.dir, 10);
+        let next = Math.round((state[cfg.key] + dir * cfg.step) * 1000) / 1000;
+        next = Math.max(cfg.min, Math.min(cfg.max, next));
+        state[cfg.key] = next;
+        rng.value = next;
+        updateAll();
+      });
+    });
+  });
+}
+
+function renderSipChanges() {
+  const container = document.getElementById("sipChangesList");
+  container.innerHTML = "";
+
+  if (state.sipChanges.length === 0) {
+    container.innerHTML = `<div class="empty-hint">Koi SIP change nahi hai — baad mein SIP badhani, ghatani ya ₹0 (pause) karni ho toh <strong>+ Add SIP Change</strong> tap karo.</div>`;
+    return;
+  }
+
+  state.sipChanges.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "sub-card";
+    card.innerHTML = `
+      <div class="sub-card-head">
+        <span class="sub-card-title">SIP Change #${idx + 1}</span>
+        <button class="del-btn" data-del-sip="${item.id}">Remove</button>
+      </div>
+      <div class="control">
+        <div class="control-top">
+          <span class="control-label">Change From Year</span>
+          <div class="val-group">
+            <button class="step-btn" data-sip-id="${item.id}" data-field="fromYear" data-dir="-1">−</button>
+            <span class="val-badge" id="sip_yr_${item.id}">Year ${item.fromYear}</span>
+            <button class="step-btn" data-sip-id="${item.id}" data-field="fromYear" data-dir="1">+</button>
+          </div>
+        </div>
+        <input type="range" id="rng_sip_yr_${item.id}" min="2" max="40" step="1" value="${item.fromYear}" />
+      </div>
+      <div class="control">
+        <div class="control-top">
+          <span class="control-label">New Monthly SIP (₹0 = Pause)</span>
+          <div class="val-group">
+            <button class="step-btn" data-sip-id="${item.id}" data-field="amount" data-dir="-1">−</button>
+            <span class="val-badge" id="sip_amt_${item.id}">₹${item.amount.toFixed(2)} L</span>
+            <button class="step-btn" data-sip-id="${item.id}" data-field="amount" data-dir="1">+</button>
+          </div>
+        </div>
+        <input type="range" id="rng_sip_amt_${item.id}" min="0" max="10" step="0.05" value="${item.amount}" />
+      </div>
+      <div class="warn-note ${item.fromYear > state.sipYears ? '' : 'hidden'}" id="sip_warn_${item.id}">
+        Note: SIP Duration (Year ${state.sipYears}) ke baad hai — isse apply karne ke liye SIP Duration badhao.
+      </div>
+    `;
+    container.appendChild(card);
+
+    const rngYr = card.querySelector(`#rng_sip_yr_${item.id}`);
+    const rngAmt = card.querySelector(`#rng_sip_amt_${item.id}`);
+
+    rngYr.addEventListener("input", () => {
+      item.fromYear = parseInt(rngYr.value, 10);
+      updateAll();
+    });
+    rngAmt.addEventListener("input", () => {
+      item.amount = parseFloat(rngAmt.value);
+      updateAll();
+    });
+
+    card.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.field;
+        const dir = parseInt(btn.dataset.dir, 10);
+        if (field === "fromYear") {
+          item.fromYear = Math.max(2, Math.min(40, item.fromYear + dir));
+          rngYr.value = item.fromYear;
+        } else {
+          let next = Math.round((item.amount + dir * 0.05) * 100) / 100;
+          item.amount = Math.max(0, Math.min(10, next));
+          rngAmt.value = item.amount;
+        }
+        updateAll();
+      });
+    });
+
+    card.querySelector(`[data-del-sip="${item.id}"]`).addEventListener("click", () => {
+      state.sipChanges = state.sipChanges.filter(c => c.id !== item.id);
+      renderSipChanges();
+      updateAll();
+    });
+  });
+}
+
+function renderChunks() {
+  const container = document.getElementById("chunksList");
+  container.innerHTML = "";
+
+  if (state.chunks.length === 0) {
+    container.innerHTML = `<div class="empty-hint">Koi chunk withdrawal nahi hai — beech mein ek baar bada paisa nikalna ho toh <strong>+ Add Chunk</strong> tap karo.</div>`;
+    return;
+  }
+
+  state.chunks.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "sub-card";
+    card.innerHTML = `
+      <div class="sub-card-head">
+        <span class="sub-card-title amber">Chunk Withdrawal #${idx + 1}</span>
+        <button class="del-btn" data-del-chunk="${item.id}">Remove</button>
+      </div>
+      <div class="control">
+        <div class="control-top">
+          <span class="control-label">Withdrawal Year</span>
+          <div class="val-group">
+            <button class="step-btn" data-chunk-id="${item.id}" data-field="year" data-dir="-1">−</button>
+            <span class="val-badge" id="chk_yr_${item.id}">Year ${item.year}</span>
+            <button class="step-btn" data-chunk-id="${item.id}" data-field="year" data-dir="1">+</button>
+          </div>
+        </div>
+        <input type="range" id="rng_chk_yr_${item.id}" min="1" max="50" step="1" value="${item.year}" />
+      </div>
+      <div class="control">
+        <div class="control-top">
+          <span class="control-label">Chunk Amount</span>
+          <div class="val-group">
+            <button class="step-btn" data-chunk-id="${item.id}" data-field="amount" data-dir="-1">−</button>
+            <span class="val-badge" id="chk_amt_${item.id}">${fmtIndian(item.amount)}</span>
+            <button class="step-btn" data-chunk-id="${item.id}" data-field="amount" data-dir="1">+</button>
+          </div>
+        </div>
+        <input type="range" id="rng_chk_amt_${item.id}" min="0" max="2500" step="5" value="${item.amount}" />
+      </div>
+    `;
+    container.appendChild(card);
+
+    const rngYr = card.querySelector(`#rng_chk_yr_${item.id}`);
+    const rngAmt = card.querySelector(`#rng_chk_amt_${item.id}`);
+
+    rngYr.addEventListener("input", () => {
+      item.year = parseInt(rngYr.value, 10);
+      updateAll();
+    });
+    rngAmt.addEventListener("input", () => {
+      item.amount = parseFloat(rngAmt.value);
+      updateAll();
+    });
+
+    card.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.field;
+        const dir = parseInt(btn.dataset.dir, 10);
+        if (field === "year") {
+          item.year = Math.max(1, Math.min(50, item.year + dir));
+          rngYr.value = item.year;
+        } else {
+          item.amount = Math.max(0, Math.min(2500, item.amount + dir * 5));
+          rngAmt.value = item.amount;
+        }
+        updateAll();
+      });
+    });
+
+    card.querySelector(`[data-del-chunk="${item.id}"]`).addEventListener("click", () => {
+      state.chunks = state.chunks.filter(c => c.id !== item.id);
+      renderChunks();
       updateAll();
     });
   });
@@ -686,7 +1001,7 @@ function drawChart(sim) {
 
   const W = rect.width;
   const H = rect.height;
-  const padL = 46, padR = 12, padT = 12, padB = 26;
+  const padL = 48, padR = 12, padT = 14, padB = 26;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
@@ -699,7 +1014,6 @@ function drawChart(sim) {
   );
   const maxCr = maxValLakhs / 100;
 
-  // Grid & Y labels
   ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
   ctx.lineWidth = 1;
   ctx.font = "10px -apple-system, sans-serif";
@@ -715,23 +1029,20 @@ function drawChart(sim) {
     ctx.lineTo(W - padR, y);
     ctx.stroke();
 
-    let lbl = valCr >= 1 ? `${valCr.toFixed(valCr >= 10 ? 0 : 1)}Cr` : `${(valCr * 100).toFixed(0)}L`;
+    const lbl = valCr >= 1 ? `${valCr.toFixed(valCr >= 10 ? 0 : 1)}Cr` : `${(valCr * 100).toFixed(0)}L`;
     ctx.fillText(lbl, padL - 6, y + 3);
   }
 
   const getX = i => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : 0);
   const getY = valLakhs => padT + plotH - (valLakhs / maxValLakhs) * plotH;
 
-  // X axis labels
   ctx.textAlign = "center";
   const xTicks = Math.min(5, pts.length - 1);
   for (let i = 0; i <= xTicks; i++) {
     const idx = Math.round((i / Math.max(1, xTicks)) * (pts.length - 1));
-    const x = getX(idx);
-    ctx.fillText(`Y${pts[idx].year}`, x, H - 7);
+    ctx.fillText(`Y${pts[idx].year}`, getX(idx), H - 7);
   }
 
-  // Area fill for corpus
   const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
   grad.addColorStop(0, "rgba(16, 185, 129, 0.35)");
   grad.addColorStop(1, "rgba(16, 185, 129, 0.01)");
@@ -766,7 +1077,19 @@ function drawChart(sim) {
   strokeLine(p => p.withdrawn, "#f59e0b", 2);
   strokeLine(p => p.corpus, "#10b981", 2.6);
 
-  // Selected vertical guide
+  // Chunk withdrawal markers on corpus line
+  pts.forEach((p, i) => {
+    if (p.chunkAmt > 0) {
+      ctx.beginPath();
+      ctx.arc(getX(i), getY(p.corpus), 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fill();
+      ctx.strokeStyle = "#090d16";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  });
+
   if (selectedIdx !== null && pts[selectedIdx]) {
     const sx = getX(selectedIdx);
     const sp = pts[selectedIdx];
@@ -778,7 +1101,7 @@ function drawChart(sim) {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(sx, getY(sp.corpus), 4.5, 0, Math.PI * 2);
+    ctx.arc(sx, getY(sp.corpus), 4.8, 0, Math.PI * 2);
     ctx.fillStyle = "#10b981";
     ctx.fill();
     ctx.strokeStyle = "#fff";
@@ -789,13 +1112,20 @@ function drawChart(sim) {
 
 function updateInspect(idx) {
   const bar = document.getElementById("inspectBar");
-  if (!lastSim || idx === null || !lastSim.points[idx]) {
-    const last = lastSim.points[lastSim.points.length - 1];
-    bar.innerHTML = `<span><strong>Year ${last.year}</strong></span><span>Corpus: <strong class="c-green">${fmtIndian(last.corpus)}</strong></span><span>Withdrawn: <strong class="c-amber">${fmtIndian(last.withdrawn)}</strong></span>`;
-    return;
-  }
-  const p = lastSim.points[idx];
-  bar.innerHTML = `<span><strong>Year ${p.year}</strong> (${p.phase})</span><span>Corpus: <strong class="c-green">${fmtIndian(p.corpus)}</strong></span><span>Withdrawn: <strong class="c-amber">${fmtIndian(p.withdrawn)}</strong></span>`;
+  const p = (lastSim && idx !== null && lastSim.points[idx])
+    ? lastSim.points[idx]
+    : lastSim.points[lastSim.points.length - 1];
+
+  const extra = p.chunkAmt > 0
+    ? `<span>Chunk: <strong class="c-amber">-${fmtIndian(p.chunkAmt)}</strong></span>`
+    : (p.monthlySip > 0 ? `<span>SIP: <strong class="c-blue">₹${p.monthlySip.toFixed(2)}L/m</strong></span>` : "");
+
+  bar.innerHTML = `
+    <span><strong>Year ${p.year}</strong> (${p.phase})</span>
+    <span>Corpus: <strong class="c-green">${fmtIndian(p.corpus)}</strong></span>
+    <span>Withdrawn: <strong class="c-amber">${fmtIndian(p.withdrawn)}</strong></span>
+    ${extra}
+  `;
 }
 
 function updateTable(sim) {
@@ -805,18 +1135,22 @@ function updateTable(sim) {
     const p = sim.points[i];
     let cls = "p-hold";
     if (p.phase.includes("Depleted")) cls = "p-zero";
-    else if (p.phase.includes("SWP")) cls = "p-swp";
+    else if (p.phase.includes("SWP") || p.phase.includes("Chunk")) cls = "p-swp";
     else if (p.phase.includes("SIP")) cls = "p-sip";
 
-    const actStr = p.yearlyAction > 0
-      ? `+${fmtIndian(p.yearlyAction)}`
-      : (p.yearlyAction < 0 ? `${fmtIndian(p.yearlyAction)}` : "₹0");
-    const actCls = p.yearlyAction > 0 ? "c-blue" : (p.yearlyAction < 0 ? "c-amber" : "");
+    let actHtml = `<span style="color:#94a3b8">₹0</span>`;
+    if (p.yrInv > 0 && p.yrWith > 0) {
+      actHtml = `<span class="c-blue">+${fmtCompact(p.yrInv)}</span> / <span class="c-amber">-${fmtCompact(p.yrWith)}</span>`;
+    } else if (p.yrInv > 0) {
+      actHtml = `<span class="c-blue">+${fmtIndian(p.yrInv)}</span>`;
+    } else if (p.yrWith > 0) {
+      actHtml = `<span class="c-amber">-${fmtIndian(p.yrWith)}</span>`;
+    }
 
     html += `<tr>
       <td><strong>Y${p.year}</strong></td>
       <td><span class="phase-chip ${cls}">${p.phase}</span></td>
-      <td class="right ${actCls}">${actStr}</td>
+      <td class="right">${actHtml}</td>
       <td class="right"><strong>${fmtIndian(p.corpus)}</strong></td>
     </tr>`;
   }
@@ -824,9 +1158,28 @@ function updateTable(sim) {
 }
 
 function updateAll() {
-  CONFIG.forEach(cfg => {
+  BASE_CONFIG.forEach(cfg => {
     const el = document.getElementById("val_" + cfg.key);
     if (el) el.textContent = cfg.fmt(state[cfg.key]);
+  });
+
+  state.sipChanges.forEach(item => {
+    const yrEl = document.getElementById(`sip_yr_${item.id}`);
+    const amtEl = document.getElementById(`sip_amt_${item.id}`);
+    const warnEl = document.getElementById(`sip_warn_${item.id}`);
+    if (yrEl) yrEl.textContent = `Year ${item.fromYear}`;
+    if (amtEl) amtEl.textContent = `₹${item.amount.toFixed(2)} L`;
+    if (warnEl) {
+      warnEl.textContent = `Note: SIP Duration (Year ${state.sipYears}) ke baad hai — isse apply karne ke liye SIP Duration badhao.`;
+      warnEl.classList.toggle("hidden", item.fromYear <= state.sipYears);
+    }
+  });
+
+  state.chunks.forEach(item => {
+    const yrEl = document.getElementById(`chk_yr_${item.id}`);
+    const amtEl = document.getElementById(`chk_amt_${item.id}`);
+    if (yrEl) yrEl.textContent = `Year ${item.year}`;
+    if (amtEl) amtEl.textContent = fmtIndian(item.amount);
   });
 
   saveState();
@@ -839,6 +1192,7 @@ function updateAll() {
   document.getElementById("sumFinalSub").textContent = `At Year ${state.years} end`;
 
   document.getElementById("sumWithdrawn").textContent = fmtIndian(lastSim.totalWith);
+  document.getElementById("sumWithdrawnSub").textContent = `Chunks: ${fmtIndian(lastSim.totalChunkWith)}`;
   document.getElementById("sumInvested").textContent = fmtIndian(lastSim.totalInv);
   document.getElementById("sumTotalValue").textContent = fmtIndian(totalVal);
   document.getElementById("sumGainSub").textContent = `Net Profit: ${fmtIndian(totalVal - lastSim.totalInv)}`;
@@ -866,12 +1220,40 @@ function updateAll() {
   updateTable(lastSim);
 }
 
+// Add dynamic SIP change
+document.getElementById("addSipChangeBtn").addEventListener("click", () => {
+  const lastYr = state.sipChanges.length > 0
+    ? Math.min(40, state.sipChanges[state.sipChanges.length - 1].fromYear + 2)
+    : Math.min(state.sipYears, 3);
+  state.sipChanges.push({
+    id: ++nextId,
+    fromYear: Math.max(2, lastYr),
+    amount: Math.max(0, Math.round((state.monthly * 0.7) * 20) / 20)
+  });
+  renderSipChanges();
+  updateAll();
+});
+
+// Add dynamic Chunk Withdrawal
+document.getElementById("addChunkBtn").addEventListener("click", () => {
+  const lastYr = state.chunks.length > 0
+    ? Math.min(state.years, state.chunks[state.chunks.length - 1].year + 4)
+    : 5;
+  state.chunks.push({
+    id: ++nextId,
+    year: Math.max(1, lastYr),
+    amount: 50
+  });
+  renderChunks();
+  updateAll();
+});
+
 // Chart touch/click interaction
 const chartEl = document.getElementById("wealthChart");
 function handleChartPointer(clientX) {
   if (!lastSim) return;
   const rect = chartEl.getBoundingClientRect();
-  const rel = Math.max(0, Math.min(1, (clientX - rect.left - 46) / (rect.width - 58)));
+  const rel = Math.max(0, Math.min(1, (clientX - rect.left - 48) / (rect.width - 60)));
   selectedIdx = Math.round(rel * (lastSim.points.length - 1));
   drawChart(lastSim);
   updateInspect(selectedIdx);
@@ -900,9 +1282,11 @@ document.getElementById("tabTable").addEventListener("click", () => {
 
 // Reset
 document.getElementById("resetBtn").addEventListener("click", () => {
-  state = { ...DEFAULTS };
+  state = cloneDefaults();
   selectedIdx = null;
-  buildControls();
+  buildBaseControls();
+  renderSipChanges();
+  renderChunks();
   updateAll();
 });
 
@@ -910,7 +1294,9 @@ window.addEventListener("resize", () => {
   if (lastSim) drawChart(lastSim);
 });
 
-buildControls();
+buildBaseControls();
+renderSipChanges();
+renderChunks();
 updateAll();
 </script>
 </body>
